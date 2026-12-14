@@ -1,6 +1,6 @@
 # This is a copy-paste job from the upstream container, with minor changes to keep the statically linked library and add hardened_malloc
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # ensure local python is preferred over distribution python
 ENV PATH /usr/local/bin:$PATH
