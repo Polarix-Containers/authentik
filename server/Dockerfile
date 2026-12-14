@@ -126,7 +126,6 @@ COPY --from=extract /extract/packages/ak-axum packages/ak-axum
 COPY --from=extract /extract/packages/ak-common packages/ak-common
 COPY --from=extract /extract/packages/client-rust packages/client-rust
 COPY --from=extract /extract/authentik/lib/default.yml authentik/lib/default.yml
-COPY --from=extract /extract/website/scripts/docsmg/ website/scripts/docsmg/
 
 RUN apk add build-base cmake clang${CLANG} linux-headers perl \
     && ln -s /usr/bin/clang-${CLANG} /usr/bin/clang \
