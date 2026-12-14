@@ -1,4 +1,4 @@
-ARG VERSION=2026.8.7
+ARG VERSION=2026.11.0
 
 ARG NODE=26
 ARG GO=1.26
@@ -45,11 +45,6 @@ ENV LD_PRELOAD="/usr/local/lib/libhardened_malloc.so"
 RUN pnpm install --frozen-lockfile \
     && pnpm run build \
     && pnpm run build:sfe
-
-# ======================================= #
-
-# Stage: MaxMind GeoIP
-FROM  ghcr.io/goauthentik/server:${VERSION} AS geoip
 
 # ======================================= #
 
@@ -216,7 +211,7 @@ COPY --from=rust-builder /bin/authentik /bin/authentik
 COPY --from=python-deps /ak-root/.venv /ak-root/.venv
 COPY --from=node-builder /work/web/dist/ /web/dist/
 COPY --from=node-builder /work/web/authentik/ /web/authentik/
-COPY --from=geoip /geoip /geoip
+COPY --from=ghcr.io/goauthentik/geoip:latest /geoip /geoip
 
 COPY --from=extract /extract/authentik /authentik
 COPY --from=extract /extract/pyproject.toml /
@@ -229,7 +224,8 @@ COPY --from=extract /extract/blueprints /blueprints
 COPY --from=extract /extract/lifecycle/ /lifecycle
 COPY --from=extract /extract/authentik/sources/kerberos/krb5.conf /etc/krb5.conf
 
-RUN  ln -s /ak-root/packages /packages
+RUN ln -s /ak-root/packages /packages \
+    && ln -s ak.py /lifecycle/ak
 
 USER authentik
 
